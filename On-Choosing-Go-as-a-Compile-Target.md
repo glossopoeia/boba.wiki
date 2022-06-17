@@ -1,0 +1,11 @@
+Google's Go programming language is received dividedly among programmers. Some love the simplicity and the great tooling; others loathe the more strait-jackety aspects of its type system and syntax. I find myself often in the latter group, often wishing I had proper polymorphism or typeclasses, when I use the language directly. This does not mean that Go is unpleasant to use all the time; far from it, it's actually blissful when using the CLI. I can see why many successful projects are written in it; the reliable runtime and tooling eliminate a huge source of fiddly time-wasters that are often present in other languages.
+
+Boba originally compiled to a hand-rolled byte-code virtual machine written in C. The garbage collector for this system was also handrolled, and it quickly became apparent that it was not something I wanted to maintain. In fact, the runtime of Boba only had a few novel parts to it, none of which required the reinvention of tracing garbage collection that supported concurrency. Maintaining that piece of the runtime became a massive bear. Eventually I was spending more time debugging silly segfaults in the runtime than making progress on the language. It was a great learning experience, but I wanted to leave the subject to the professionals.
+
+At first I was tempted to move to WASM, but abandoned ship there pretty quick. I knew that, at one point, Haskell had compiled to `C--`, which was my original motivation for choosing C. So how could I get a C that came with garbage collection and concurrency support?
+
+The Go team had already been thinking that same thought. And it clicked for me that even if I didn't like programming in Go too much, that wasn't the point of a compile target. I just needed a C-like intermediate language with a great runtime, and Go was an obviously good choice.
+
+Go has other nice aspects. Big industrial support. A team that is satisfied with simple and not going to break backwards compatibility at the drop of a hat. A great cross-compilation story. Excellent tooling. Simple syntax. Good support for fixed-size numbers. Great general purpose runtime.
+
+It's almost too perfect as a functional programming backend. And it liberated me to focus on the core semantics of Boba, the new things that Boba brought to the table.
