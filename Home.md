@@ -2,7 +2,7 @@ The wiki prefers to focus on meta-documentation related to Boba, rather than dir
 
 - [Design goals](https://github.com/glossopoeia/boba/wiki/Design-Goals-of-Boba-Language) of the Boba programming language
 - Design goals of the Boba compiler interface (TODO)
-- On choosing Go as a compile target (TODO)
+- [On Choosing Go as a Compile Target](https://github.com/glossopoeia/boba/wiki/On-Choosing-Go-as-a-Compile-Target)
 - Guidance toward building a non-Go runtime (TODO)
 
 ## Getting Help
